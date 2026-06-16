@@ -1,0 +1,20 @@
+.wrapper{
+    position: relative;
+    height: 100dvh;
+    width: 100%;
+    background: var(--first-color);
+}
+.wrapper:before,
+.wrapper:after{
+    position: absolute;
+    top: 0;
+    height: 100dvh;
+    width: 5%;
+}
+.wrapper:before{
+    left: 0;
+}
+.wrapper:after{
+    right: 0;
+    transform: rotate(180deg);
+}

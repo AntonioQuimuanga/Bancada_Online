@@ -1,0 +1,71 @@
+#map-wrapper{
+    top: 0;
+    height: 100dvh;
+    width: 100%;
+    position: fixed;
+    cursor: pointer;
+    overflow: hidden;
+    background: var(--first-color);
+    /* z-index: 1; */
+}
+#map{
+    height: 2000px;
+    width: 30000px;
+    position: absolute;
+    background:
+            linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px),
+            linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px);
+
+        background-size:50px 50px;
+
+        transform-origin:0 0;
+        will-change:transform;
+}
+#context-menu{
+    top: 0;
+    left: 0;
+    position: fixed;
+    height: 0px;
+    width: 0px;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    z-index: 999;
+    background: var(--backdrop-color-light);
+    border-radius: 10px;
+    gap: 10px;
+    opacity: 0;
+    scale: .9;
+    transition: height .44s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                width .35s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                scale .45s cubic-bezier(0.165, 0.84, 0.44, 1);
+    animation: show .5s forwards;
+    backdrop-filter: blur(10px);
+}
+#contex-menu.show{
+    height: max-content;
+    width: max-content;
+}
+#context-menu button{
+    background: var(--backdrop-color-light);
+    backdrop-filter: blur(20px);
+    padding: 10px 20px;
+    border: solid var(--second-color) .5px;
+    border-radius: 10px;
+    color: var(--second-color);
+    font-family: var(--first-font);
+    transition: scale .55s cubic-bezier(0.075, 0.82, 0.165, 1),
+                background .55s cubic-bezier(0.075, 0.82, 0.165, 1),
+                padding .55s cubic-bezier(0.165, 0.84, 0.44, 1);
+    cursor: pointer;
+}
+#context-menu button:hover{
+    scale: 1.1;
+    background: var(--backdrop-color-dark);
+}
+@keyframes show{
+    to{
+        opacity: 1;
+        scale: 1;
+    }
+}

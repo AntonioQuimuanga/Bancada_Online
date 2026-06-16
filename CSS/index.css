@@ -1,0 +1,36 @@
+body{
+    background: var(--first-transition);
+}
+header{
+    height: 90px;
+    width: 95%;
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 25px;
+    border-radius: 50px;
+    background-color: var(--backdrop-color-dark);
+    border: solid .1px;
+    backdrop-filter: blur(24px);
+    display: grid;
+    align-items: center;
+}
+.links{
+    position: relative;
+}
+#links_father{
+    display: flex;
+    justify-content: space-evenly;
+}
+.link a{
+    background: transparent;
+    color: var(--first-color);
+    padding: 10px 25px;
+    border: var(--first-color) 1px solid;
+    border-radius: 50px;
+    transition: var(--first-transition);
+}
+.link a:hover{
+    background: var(--first-color);
+    color: var(--second-color);
+}
