@@ -7,7 +7,6 @@ let overlay = document.getElementById("overlay");
 
 // Menu de Contexto
 
-let menuContexto = document.getElementById("context-menu");
 
 btn_openMenu.addEventListener("click", () => {
     overlay.style.display = "block";
@@ -44,18 +43,4 @@ island.addEventListener("mousedown", () => {
     setInterval(() => {
         // island.classList.add
     })
-})
-// Event Listener's
-window.addEventListener("DOMContentLoaded", (e) => {
-    menuContexto.style.display = "none"
-})
-window.addEventListener("contextmenu", (e) => {
-    e.preventDefault();
-    menuContexto.classList.add("show");
-    menuContexto.style.display = "flex"
-    menuContexto.style.left = e.pageX + "px";
-    menuContexto.style.top = e.pageY + "px";
-})
-window.addEventListener("click", (e) => {
-        menuContexto.style.display = "none";
 })

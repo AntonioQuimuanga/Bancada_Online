@@ -1,0 +1,146 @@
+.produto{
+    height: max-content;
+    /* Conselho pro meu Eu do futuro: 
+    que fores usar grid template não
+    coloques width nos elementos dentro
+    do template, vai te trazer dor de 
+    cabeça 😊 */
+    /* width:300px; */
+    padding: 20px 20px;
+    border-radius: 20px;
+    border: solid .3px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--backdrop-color-dark);
+    backdrop-filter: blur(24px);
+    position: relative;
+    color: var(--second-color);
+}
+.produto .state{
+    background: var(--sold-state-color);
+    height: max-content;
+    width: max-content;
+    padding: 5px 10px;
+    border-radius: 20px;
+    display: grid;
+    align-items: center;
+    text-align: center;
+    position: absolute;
+    right: 2%;
+    top: 3%;
+    color: var(--second-color);
+    transform: translateX(-2%) translateY(-3%);
+    
+}
+.produto .product_image{
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.produto .product_name{
+    font-family: var(--second-font);
+    font-size: 25px;
+}
+.produto .product_price{
+}
+.produto .product_description{
+    font-size: 12px;
+    width: 90%;
+    text-align: justify;
+    margin-bottom: 15px;
+}
+.produto .colors{
+    background: var(--backdrop-color-light);
+    font-size: 12px;
+    width: max-content;
+    display: flex;
+    padding: 5px;
+    gap: 10px;
+    border-radius: 30px;
+    margin-bottom: 20px;
+}
+.produto .colors .color{
+    background: var(--backdrop-color-light);
+    font-size: 12px;
+    width: max-content;
+    padding: 7px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: var(--second-transition);
+}
+.produto .colors .color:hover{
+    scale: 1.1;
+}
+.produto .categorie{
+    background: var(--second-color);
+    width: max-content;
+    padding: 5px;
+    border-radius: 20px;
+    color: var(--first-color);
+    position: absolute;
+    bottom: 1%;
+    left: 1%;
+    justify-content: left;
+    font-size: 12px;
+    text-align: left;
+}
+.products_recomendation{
+    grid-template-columns: repeat(auto-fit, minmax(230px, 2fr));
+    width: 95%;
+    display: grid;
+    height: max-content;
+    gap: 25px;
+    place-content: center;
+    margin-left: 50%;
+    transform: translateX(-50%);
+}
+/* Estilos para a mensagem de carregamento de novos itens */
+#loading_products_message{
+    transition: var(--second-transition);
+    opacity: .8;
+    bottom: -30dvh;
+    position: fixed;
+    background: var(--second-color);
+    color: var(--first-color);
+    width: max-content;
+    height: max-content;
+    border: none;
+    padding: 10px 15px;
+    display: flex;
+    gap: 5px;
+    margin-left: 50%;
+    transform: translateX(-50%);
+    border-radius: 15px;
+}
+#loading_products_message.show{
+    opacity: 1;
+    bottom: 15dvh;
+}
+#loading_products_message .dots{
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+    display: flex;
+}
+.dots .dot{
+    height: 7px;
+    width: 7px;
+    border-radius: 100%;
+    background: var(--first-color);
+    animation: bounce 1s infinite ;
+}
+/* Animação de carregamento de produtos gerados automaticamente */
+@keyframes bounce {
+    50%{
+        margin-top: -10px;
+    }
+}
+/* Delay entre os elementos da animação */
+.dots .dot:nth-child(2){
+    animation-delay: .3s;
+}
+.dots .dot:nth-child(3){
+    animation-delay: .6s;
+}

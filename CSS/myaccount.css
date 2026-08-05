@@ -1,0 +1,72 @@
+#account_data{
+    padding: 10px 30px;
+    gap: 20px;
+    height: max-content;
+    flex-direction: column;
+    display: flex;
+    position: relative;
+    width: max-content;
+}
+#profile_photo_box{
+    position: relative;
+    height: 150px;
+    width: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--second-color);
+}
+#profile_photo{
+    height: 150px;
+    width: 150px;
+    border-radius: 50%;
+}
+#name{
+    color: var(--second-color);
+    background: red;
+    font-family: 'Consolas', sans-serif;
+    font-weight: 900;
+    font-size: clamp(14px, 25px, 30px);
+}
+#photo_context_menu{
+    overflow: hidden;
+    scale: 1;
+    opacity: 1;
+    position: fixed;
+    padding: 10px;
+    gap: 10px;
+    display: flex;
+    flex-direction: column;
+    width: max-content;
+    height: max-content;
+    /* position: absolute; */
+    background: var(--backdrop-color-dark);
+    backdrop-filter: blur(10px);
+    border-radius: 10px;
+    border: .1px var(--second-color) solid;
+}
+#photo_context_menu button{
+    border: none;
+    font-family: var(--third-font);
+    font-size: 15px;
+    scale: 1;
+    opacity: 1;
+    font-weight: lighter;
+    /* width: max-content; */
+    height: max-content;
+    padding: 10px 5px;
+    border-radius: 10px;
+    background: var(--backdrop-color-dark);
+    backdrop-filter: blur(10px);
+    color: var(--second-color);
+}
+.photo_choose{
+    display: none;
+    width: 1%;
+}
+@media screen and (max-width: 750px) {
+    .account_data{
+        width: 90%;
+        width: max-content;
+        gap: 20px;
+    }
+}

@@ -3,7 +3,7 @@
     height: 100dvh;
     width: 100%;
     position: fixed;
-    cursor: pointer;
+    cursor: url('../Cursors/Pan.cur'), auto;
     overflow: hidden;
     background: var(--first-color);
     /* z-index: 1; */
@@ -25,8 +25,8 @@
     top: 0;
     left: 0;
     position: fixed;
-    height: 0px;
-    width: 0px;
+    height: max-content;
+    width: max-content;
     display: flex;
     flex-direction: column;
     padding: 10px;
@@ -67,5 +67,30 @@
     to{
         opacity: 1;
         scale: 1;
+    }
+}
+.pin{
+    height: 20px;
+    width: 20px;
+    background: var(--sold-state-color);
+    border-radius: 100%;
+    position: fixed;
+    border: solid 1px var(--second-color);
+    box-shadow: 0 0 10px rgba(255,0,0,.7),
+                0 0 20px rgba(255,0,0,.7),
+                0 0 30px rgba(255,0,0,.7),
+                0 0 40px rgba(255,0,0,.7);
+    animation: pulse 1.5s infinite;
+    transform: translate(-50%, -50%);
+}
+@keyframes pulse {
+    0%{
+            transform:translate(-50%, -50%) scale(1);
+    }
+    50%{
+        transform:translate(-50%, -50%) scale(1.2);
+    }
+    100%{
+        transform:translate(-50%, -50%) scale(1);
     }
 }

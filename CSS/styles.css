@@ -14,9 +14,12 @@
     --third-color: #005000;
     --fourth-color: #007300;
     --fifth-color: #bcbcbc;
+    --sold-state-color: #cd0000;
+    --last-state-color: #cd6300;
     /* Fontes */
     --first-font: 'Antonio';
     --second-font: 'Cloister Black';
+    --third-font: 'Matcha Latte';
     /* Time Transitions */
     --first-transition: all.55s ease;
     --second-transition: all.35s ease;
@@ -43,9 +46,11 @@ header{
     position: fixed;
     top: 0;
     left: 0;
-    height: 80px;
+    height: 60px;
     width: 100%;
-    /* background: var(--backdrop-color-light); */
+    background: linear-gradient(var(--backdrop-color-light) 60%,
+                var(--backdrop-color-dark)) 40%;
+    backdrop-filter: blur(20px);
     display: flex;
     align-items: center;
 }
@@ -58,7 +63,8 @@ main{
     width: 150px;
     background: var(--second-color);
     position: fixed;
-    justify-content: space-evenly;
+    justify-content:space-around;
+    overflow: hidden;
     display: flex;
     align-items: center;
     left: 50%;
@@ -234,6 +240,7 @@ main{
     text-align: center;
     opacity: 0;
     scale: .8;
+    z-index: 90;
     display: block;
     backdrop-filter: blur(20px);
     transition: var(--third-transition);
@@ -307,54 +314,15 @@ main{
     background: var(--first-color);
     color: var(--second-color);
 }
-/* Estilos para a mensagem de carregamento de novos itens */
-#loadin_products_message{
-    opacity: .5;
-    scale: .7;
-    bottom: 120dvh;
-    position: fixed;
-    background: var(--second-color);
-    color: var(--first-color);
-    width: max-content;
-    height: max-content;
-    border: solid;
-    padding: 10px 25px;
-    display: flex;
-    gap: 5px;
-    margin-left: 50%;
-    transform: translateX(-50%);
-}
-#loadin_products_message .dots{
-    justify-content: space-between;
-    align-items: center;
-    gap: 5px;
-    display: flex;
-}
-.dots .dot{
-    height: 7px;
-    width: 7px;
-    border-radius: 100%;
-    background: var(--first-color);
-    animation: bounce 1s infinite ;
-}
-/* Animação de carregamento de produtos gerados automaticamente */
-@keyframes bounce {
-    50%{
-        margin-top: -10px;
-    }
-}
-/* Delay entre os elementos da animação */
-.dots .dot:nth-child(2){
-    animation-delay: .3s;
-}
-.dots .dot:nth-child(3){
-    animation-delay: .6s;
-}
 
 /* Media Queries */
 
-@media all and (max-width: 750px){
+@media all and (min-width: 750px){
+
+}
+@media all and (min-width: 750px){
     .open_menu,
+    #overlay,
     #menu{
         display: none;
     }
